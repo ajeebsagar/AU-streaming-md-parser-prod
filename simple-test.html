@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Test</title>
+</head>
+<body>
+    <h1>Markdown Parser Test</h1>
+    <button onclick="test()">Test Parser</button>
+    <div id="output" style="border: 1px solid #ccc; padding: 10px; margin: 10px 0;"></div>
+    
+    <script src="./dist/MarkdownParser.js"></script>
+    <script>
+        function test() {
+            const output = document.getElementById('output');
+            output.innerHTML = '';
+            currentContainer = output;
+            
+            // Reset state
+            buffer = '';
+            inInlineCode = false;
+            inCodeBlock = false;
+            currentElement = null;
+            
+            // Test with simple inline code
+            const testText = 'Here is `inline code` and normal text.';
+            
+            // Simulate streaming
+            for (let i = 0; i < testText.length; i++) {
+                addToken(testText[i]);
+            }
+            
+            console.log('Test completed. Check the output div.');
+        }
+    </script>
+</body>
+</html>

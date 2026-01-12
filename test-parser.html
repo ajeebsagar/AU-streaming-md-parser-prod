@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Markdown Parser</title>
+    <style>
+        #output { 
+            border: 1px solid #ccc; 
+            padding: 10px; 
+            margin: 10px 0; 
+            min-height: 200px;
+        }
+        .test-case {
+            margin: 10px 0;
+            padding: 10px;
+            border: 1px solid #eee;
+        }
+    </style>
+</head>
+<body>
+    <h1>Markdown Parser Test</h1>
+    
+    <div class="test-case">
+        <h3>Test 1: Inline Code</h3>
+        <button onclick="testInlineCode()">Test Inline Code</button>
+        <div id="test1"></div>
+    </div>
+    
+    <div class="test-case">
+        <h3>Test 2: Code Block</h3>
+        <button onclick="testCodeBlock()">Test Code Block</button>
+        <div id="test2"></div>
+    </div>
+    
+    <div class="test-case">
+        <h3>Test 3: Mixed Content</h3>
+        <button onclick="testMixed()">Test Mixed</button>
+        <div id="test3"></div>
+    </div>
+    
+    <div class="test-case">
+        <h3>Original Demo</h3>
+        <button onclick="runOriginalDemo()">Run Original Demo</button>
+        <div id="markdownContainer"></div>
+    </div>
+
+    <script src="./MarkdownParser.js"></script>
+    <script>
+        // Test functions
+        function simulateStreaming(text, containerId) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = '';
+            currentContainer = container;
+            
+            // Reset state
+            buffer = '';
+            inInlineCode = false;
+            inCodeBlock = false;
+            currentElement = null;
+            pendingBackticks = '';
+            
+            // Simulate streaming by breaking text into random chunks
+            const tokens = [];
+            let remaining = text;
+            while (remaining.length > 0) {
+                const tokenLength = Math.floor(Math.random() * 5) + 1;
+                const token = remaining.slice(0, tokenLength);
+                tokens.push(token);
+                remaining = remaining.slice(tokenLength);
+            }
+            
+            let i = 0;
+            const interval = setInterval(() => {
+                if (i < tokens.length) {
+                    addToken(tokens[i]);
+                    i++;
+                } else {
+                    clearInterval(interval);
+                }
+            }, 100);
+        }
+        
+        function testInlineCode() {
+            simulateStreaming('Here is some `inline code` in a sentence.', 'test1');
+        }
+        
+        function testCodeBlock() {
+            simulateStreaming('Here is a code block:\n```\nfunction hello() {\n  console.log("world");\n}\n```\nEnd of block.', 'test2');
+        }
+        
+        function testMixed() {
+            simulateStreaming('Mix of `inline` and ```\ncode block\nhere\n``` and more `inline`.', 'test3');
+        }
+        
+        function runOriginalDemo() {
+            runStream();
+        }
+    </script>
+</body>
+</html>
